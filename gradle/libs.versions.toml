@@ -43,7 +43,7 @@ androidxUiautomator = "2.4.1"
 # --- Kotlin ecosystem ---
 kotlinxCoroutines = "1.11.0"
 kotlinxSerialization = "1.13.0"
-ktor = "3.6.1"
+ktor = "3.6.2"
 coil = "3.6.3"
 jsoup = "1.24.1"
 timber = "5.0.1"
