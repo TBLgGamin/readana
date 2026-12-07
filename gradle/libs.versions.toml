@@ -56,7 +56,7 @@ epubcheck = "5.4.0"
 
 # --- Testing ---
 junit4 = "4.13.2"
-mockk = "1.14.12"
+mockk = "1.14.13"
 turbine = "1.2.1"
 robolectric = "4.18.1"
 konsist = "0.18.1"
