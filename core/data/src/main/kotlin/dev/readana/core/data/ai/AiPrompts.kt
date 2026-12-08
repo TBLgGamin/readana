@@ -50,7 +50,7 @@ internal object AiPrompts {
      * first question, so every turn can see it and the saved history reads as plain questions.
      */
     fun selection(quote: String?): String? = quote?.trim()?.takeIf { it.isNotEmpty() }?.let {
-        "The reader has selected this passage:\n" + "\"$it\""
+        "The reader has selected this passage:\n" + """"$it""""
     }
 
     fun question(question: String?): String = question?.trim()?.ifEmpty { null } ?: DEFAULT_REQUEST

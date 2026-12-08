@@ -43,8 +43,8 @@ object AnnasSearchParser {
         RegexOption.IGNORE_CASE
     )
     private val BARE_CODE = Regex("[a-z]{2,3}(?:-[a-z]{2,4})?")
-    private val SIZE = Regex("(\\d+(?:[.,]\\d+)?)\\s?(KB|MB|GB)", RegexOption.IGNORE_CASE)
-    private val YEAR = Regex("\\b(1[5-9]\\d{2}|20\\d{2})\\b")
+    private val SIZE = Regex("""(\d+(?:[.,]\d+)?)\s?(KB|MB|GB)""", RegexOption.IGNORE_CASE)
+    private val YEAR = Regex("""\b(1[5-9]\d{2}|20\d{2})\b""")
     private val META_REFRESH = Regex("""http-equiv=["']?refresh""", RegexOption.IGNORE_CASE)
 
     // Deliberately NOT the bare domain: parked/for-sale pages echo "annas-archive.li" in their title.
