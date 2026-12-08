@@ -19,7 +19,7 @@ fun notesMarkdown(book: Book, highlights: List<Highlight>): String = buildString
         append("*").append(book.authorsLabel).append("*\n")
     }
     highlights.forEach { highlight ->
-        append("\n---\n\n")
+        append("\n---\n").append("\n")
         // A quote block per passage, so a note underneath it reads as commentary on it.
         highlight.text.trim().lines().forEach { line ->
             append("> ").append(line).append("\n")

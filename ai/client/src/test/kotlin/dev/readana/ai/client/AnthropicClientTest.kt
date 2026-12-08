@@ -45,9 +45,9 @@ class AnthropicClientTest {
         assertEquals("secret", sent.headers["x-api-key"])
         assertEquals("2023-06-01", sent.headers["anthropic-version"])
         val body = sent.bodyText()
-        assertTrue(body.contains("\"cache_control\":{\"type\":\"ephemeral\"}"), body)
+        assertTrue(body.contains(""""cache_control":{"type":"ephemeral"}"""), body)
         assertTrue(body.contains("\"stream\":true"), body)
-        assertTrue(body.contains("\"model\":\"claude-sonnet-5\""), body)
+        assertTrue(body.contains(""""model":"claude-sonnet-5""""), body)
     }
 
     @Test

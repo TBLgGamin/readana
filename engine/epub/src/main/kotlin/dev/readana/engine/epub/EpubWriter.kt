@@ -66,7 +66,7 @@ class EpubWriter {
         val meta = book.metadata
         return buildString {
             append(XML_DECLARATION)
-            append("<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\" unique-identifier=\"pub-id\"")
+            append("""<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="pub-id"""")
             append(" xml:lang=\"${Xml.escape(meta.language)}\">\n")
             append("<metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n")
             append("<dc:identifier id=\"pub-id\">${Xml.escape(meta.identifier)}</dc:identifier>\n")

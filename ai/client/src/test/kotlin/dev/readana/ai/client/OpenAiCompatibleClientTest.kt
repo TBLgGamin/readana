@@ -45,7 +45,7 @@ class OpenAiCompatibleClientTest {
         assertEquals("https://api.openai.com/v1/chat/completions", sent.url.toString())
         assertEquals("Bearer secret", sent.headers["Authorization"])
         val body = sent.bodyText()
-        assertTrue(body.contains("\"role\":\"system\",\"content\":\"rules\\n\\nthe book so far\""), body)
+        assertTrue(body.contains(""""role":"system","content":"rules\n\nthe book so far""""), body)
         assertTrue(body.contains("\"include_usage\":true"), body)
     }
 
