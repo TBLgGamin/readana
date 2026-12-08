@@ -28,14 +28,14 @@ class SseReaderTest {
 
     @Test
     fun `ignores comments and tolerates carriage returns`() = runTest {
-        val stream = ": keep-alive\r\n\r\ndata: hello\r\n\r\n"
+        val stream = listOf(": keep-alive", "", "data: hello", "", "").joinToString("\r\n")
 
         assertEquals(listOf(SseEvent(null, "hello")), stream.events())
     }
 
     @Test
     fun `stops at the done sentinel`() = runTest {
-        val stream = "data: first\n\ndata: [DONE]\n\ndata: never\n\n"
+        val stream = listOf("data: first", "", "data: [DONE]", "", "data: never", "", "").joinToString("\n")
 
         assertEquals(listOf(SseEvent(null, "first")), stream.events())
     }

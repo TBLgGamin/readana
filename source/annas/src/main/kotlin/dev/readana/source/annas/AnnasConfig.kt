@@ -67,7 +67,7 @@ data class AnnasConfig(
         private val SCHEME = Regex("^[a-zA-Z][a-zA-Z0-9+.-]*://")
 
         /** A host with at least one dot, so a stray word does not become `https://word`. */
-        private val HOST = Regex("^https?://[^/\\s]+\\.[^/\\s]+")
+        private val HOST = Regex("""^https?://[^/\s]+\.[^/\s]+""")
 
         /**
          * The three domains the site's own FAQ listed as authorised on 2026-08-21. `.org` and `.se`

@@ -66,42 +66,42 @@ class EpubWriter {
         val meta = book.metadata
         return buildString {
             append(XML_DECLARATION)
-            append("<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\" unique-identifier=\"pub-id\"")
-            append(" xml:lang=\"${Xml.escape(meta.language)}\">\n")
-            append("<metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n")
-            append("<dc:identifier id=\"pub-id\">${Xml.escape(meta.identifier)}</dc:identifier>\n")
+            append("""<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="pub-id"""")
+            appendLine(""" xml:lang="${Xml.escape(meta.language)}">""")
+            appendLine("""<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">""")
+            appendLine("""<dc:identifier id="pub-id">${Xml.escape(meta.identifier)}</dc:identifier>""")
             append("<dc:title>${Xml.escape(meta.title)}</dc:title>\n")
             append("<dc:language>${Xml.escape(meta.language)}</dc:language>\n")
             meta.authors.forEachIndexed { index, author ->
-                append("<dc:creator id=\"creator-${index + 1}\">${Xml.escape(author)}</dc:creator>\n")
+                appendLine("""<dc:creator id="creator-${index + 1}">${Xml.escape(author)}</dc:creator>""")
             }
             meta.publisher?.let { append("<dc:publisher>${Xml.escape(it)}</dc:publisher>\n") }
             meta.description?.let { append("<dc:description>${Xml.escape(it)}</dc:description>\n") }
-            append("<meta property=\"dcterms:modified\">${MODIFIED_FORMAT.format(meta.modified)}</meta>\n")
-            book.cover?.let { append("<meta name=\"cover\" content=\"$COVER_ID\"/>\n") }
+            appendLine("""<meta property="dcterms:modified">${MODIFIED_FORMAT.format(meta.modified)}</meta>""")
+            book.cover?.let { appendLine("""<meta name="cover" content="$COVER_ID"/>""") }
             append("</metadata>\n")
 
             append("<manifest>\n")
-            append(
-                "<item id=\"$NAV_ID\" href=\"nav.xhtml\" media-type=\"application/xhtml+xml\" properties=\"nav\"/>\n"
+            appendLine(
+                """<item id="$NAV_ID" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>"""
             )
-            append("<item id=\"$STYLESHEET_ID\" href=\"$STYLESHEET_HREF\" media-type=\"text/css\"/>\n")
+            appendLine("""<item id="$STYLESHEET_ID" href="$STYLESHEET_HREF" media-type="text/css"/>""")
             book.chapters.forEach { chapter ->
-                append("<item id=\"${chapter.id}\" href=\"${chapterHref(chapter)}\"")
-                append(" media-type=\"application/xhtml+xml\"/>\n")
+                append("""<item id="${chapter.id}" href="${chapterHref(chapter)}"""")
+                appendLine(""" media-type="application/xhtml+xml"/>""")
             }
             book.cover?.let {
-                append("<item id=\"$COVER_ID\" href=\"${Xml.escape(it.href)}\"")
-                append(" media-type=\"${Xml.escape(it.mediaType)}\" properties=\"cover-image\"/>\n")
+                append("""<item id="$COVER_ID" href="${Xml.escape(it.href)}"""")
+                appendLine(""" media-type="${Xml.escape(it.mediaType)}" properties="cover-image"/>""")
             }
             book.resources.forEachIndexed { index, resource ->
-                append("<item id=\"res-${index + 1}\" href=\"${Xml.escape(resource.href)}\"")
-                append(" media-type=\"${Xml.escape(resource.mediaType)}\"/>\n")
+                append("""<item id="res-${index + 1}" href="${Xml.escape(resource.href)}"""")
+                appendLine(""" media-type="${Xml.escape(resource.mediaType)}"/>""")
             }
             append("</manifest>\n")
 
             append("<spine>\n")
-            book.chapters.forEach { append("<itemref idref=\"${it.id}\"/>\n") }
+            book.chapters.forEach { appendLine("""<itemref idref="${it.id}"/>""") }
             append("</spine>\n")
             append("</package>\n")
         }
@@ -112,7 +112,8 @@ class EpubWriter {
             ?: book.chapters.map { NavEntry(it.title, chapterHref(it)) }
         return buildString {
             append(xhtmlHead(book.metadata.language, "Contents", stylesheetHref = STYLESHEET_HREF))
-            append("<nav epub:type=\"toc\" id=\"toc\">\n<h1>Contents</h1>\n")
+            appendLine("""<nav epub:type="toc" id="toc">""")
+            appendLine("<h1>Contents</h1>")
             appendNavList(entries, depth = 1)
             append("</nav>\n")
             append(XHTML_FOOT)
@@ -141,12 +142,18 @@ class EpubWriter {
 
     private fun xhtmlHead(language: String, title: String, stylesheetHref: String): String {
         val lang = Xml.escape(language)
-        return XML_DECLARATION +
-            "<!DOCTYPE html>\n" +
-            "<html xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:epub=\"http://www.idpf.org/2007/ops\"" +
-            " xml:lang=\"$lang\" lang=\"$lang\">\n" +
-            "<head>\n<meta charset=\"utf-8\"/>\n<title>${Xml.escape(title)}</title>\n" +
-            "<link rel=\"stylesheet\" type=\"text/css\" href=\"$stylesheetHref\"/>\n</head>\n<body>\n"
+        return buildString {
+            append(XML_DECLARATION)
+            appendLine("<!DOCTYPE html>")
+            append("""<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"""")
+            appendLine(""" xml:lang="$lang" lang="$lang">""")
+            appendLine("<head>")
+            appendLine("""<meta charset="utf-8"/>""")
+            appendLine("<title>${Xml.escape(title)}</title>")
+            appendLine("""<link rel="stylesheet" type="text/css" href="$stylesheetHref"/>""")
+            appendLine("</head>")
+            appendLine("<body>")
+        }
     }
 
     internal fun chapterHref(chapter: EpubChapter): String = "text/${chapter.id}.xhtml"
@@ -166,18 +173,20 @@ class EpubWriter {
         /** Fixed timestamp so identical input produces byte-identical output. */
         private const val ENTRY_TIME = 1_767_225_600_000L // 2026-01-01T00:00:00Z
 
-        private const val XML_DECLARATION = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+        private const val XML_DECLARATION = """<?xml version="1.0" encoding="UTF-8"?>""" + "\n"
         private const val XHTML_FOOT = "</body>\n</html>\n"
 
         private val MODIFIED_FORMAT: DateTimeFormatter =
             DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss'Z'").withZone(ZoneOffset.UTC)
 
-        private val CONTAINER_XML = XML_DECLARATION +
-            "<container version=\"1.0\" xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\">\n" +
-            "<rootfiles>\n" +
-            "<rootfile full-path=\"$OEBPS/content.opf\" media-type=\"application/oebps-package+xml\"/>\n" +
-            "</rootfiles>\n" +
-            "</container>\n"
+        private val CONTAINER_XML = buildString {
+            append(XML_DECLARATION)
+            appendLine("""<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">""")
+            appendLine("<rootfiles>")
+            appendLine("""<rootfile full-path="$OEBPS/content.opf" media-type="application/oebps-package+xml"/>""")
+            appendLine("</rootfiles>")
+            appendLine("</container>")
+        }
 
         val DEFAULT_STYLESHEET: String =
             """

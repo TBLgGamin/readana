@@ -61,7 +61,7 @@ class RoomLibraryRepositoryTest {
 
             repository.updateProgress(
                 "1",
-                ReadingProgress("{\"href\":\"ch1\"}", 0.25f),
+                ReadingProgress("""{"href":"ch1"}""", 0.25f),
                 Instant.ofEpochMilli(2_000)
             )
             val updated = assertNotNull(awaitItem().single().progress)

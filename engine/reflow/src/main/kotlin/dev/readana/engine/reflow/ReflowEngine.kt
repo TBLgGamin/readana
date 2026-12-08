@@ -114,7 +114,7 @@ internal class HeaderFooterFilter(private val options: ReflowOptions) {
         val DIGITS = Regex("\\d+")
         val WHITESPACE = Regex("\\s+")
         val PAGE_NUMBER =
-            Regex("^(page\\s*)?[0-9ivxlcdm]{1,7}(\\s*(/|of)\\s*\\d+)?$", RegexOption.IGNORE_CASE)
+            Regex("""^(page\s*)?[0-9ivxlcdm]{1,7}(\s*(/|of)\s*\d+)?$""", RegexOption.IGNORE_CASE)
     }
 }
 
