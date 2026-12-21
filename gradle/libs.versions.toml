@@ -5,7 +5,7 @@
 # --- Build tooling ---
 agp = "9.5.3"
 kotlin = "2.5.0"
-ksp = "2.3.15"
+ksp = "2.3.16"
 detekt = "2.0.0-alpha.8" # Built against Kotlin 2.4.10 / AGP 9.3.1 / Gradle 9.x; 1.23.x predates Gradle 9.
 spotless = "8.12.0"
 ktlint = "1.8.0"
@@ -21,8 +21,8 @@ minSdk = "29"
 
 # --- AndroidX ---
 androidxActivity = "1.13.0"
-androidxCore = "1.19.1"
-androidxFragment = "1.9.1"
+androidxCore = "1.20.0"
+androidxFragment = "1.9.2"
 androidxLifecycle = "2.11.0"
 androidxComposeBom = "2026.12.00"
 # Material 3 Expressive (MaterialExpressiveTheme, MotionScheme, LoadingIndicator, ButtonGroup) was
@@ -63,7 +63,7 @@ konsist = "0.18.1"
 # Screenshot tests run on Robolectric, so they need no device and go in the normal test task.
 roborazzi = "1.81.0"
 # Macrobenchmarks and the baseline profile they generate; the plugin moves with the library.
-androidxBenchmark = "1.6.0-alpha03" # 1.4.x still uses AGP's removed TestedExtension and cannot apply.
+androidxBenchmark = "1.6.0-alpha04" # 1.4.x still uses AGP's removed TestedExtension and cannot apply.
 androidxProfileinstaller = "1.4.1"
 # Android stubs org.json, so JVM tests that touch Readium locators need the real implementation.
 json = "20260814"
