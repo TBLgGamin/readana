@@ -9,7 +9,10 @@ ksp = "2.3.16"
 detekt = "2.0.0-alpha.8" # Built against Kotlin 2.4.10 / AGP 9.3.1 / Gradle 9.x; 1.23.x predates Gradle 9.
 spotless = "8.12.0"
 ktlint = "1.8.0"
-composeRules = "0.6.10"
+composeRules = "0.7.0" # detekt rule set only; the ktlint one is pinned below.
+# From 0.7.0 the ktlint rule set needs ktlint 2, which Spotless cannot run yet
+# (diffplug/spotless#3156). Move this together with ktlint, then fold it back into composeRules.
+composeRulesKtlint = "0.6.10"
 room = "2.8.5"
 hilt = "2.61"
 
