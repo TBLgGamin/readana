@@ -66,7 +66,7 @@ roborazzi = "1.81.0"
 androidxBenchmark = "1.6.0-alpha03" # 1.4.x still uses AGP's removed TestedExtension and cannot apply.
 androidxProfileinstaller = "1.4.1"
 # Android stubs org.json, so JVM tests that touch Readium locators need the real implementation.
-json = "20260814"
+json = "20261213"
 
 [libraries]
 # Gradle plugins consumed by build-logic (compileOnly)
