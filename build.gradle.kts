@@ -27,7 +27,7 @@ spotless {
             .setEditorConfigPath(file(".editorconfig"))
             .editorConfigOverride(mapOf("max_line_length" to "120"))
             .customRuleSets(
-                listOf("io.nlopez.compose.rules:ktlint:${libs.versions.composeRules.get()}")
+                listOf("io.nlopez.compose.rules:ktlint:${libs.versions.composeRulesKtlint.get()}")
             )
     }
     kotlinGradle {
